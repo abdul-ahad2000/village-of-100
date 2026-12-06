@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If New Zealand Were a Village of 100 People</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <p id="status">Loading data...</p>
+
+        <!-- Infographic Poster Frame -->
+        <div class="village-card">
+            <h1 class="village-title">If New Zealand Were a Village of 100 People...</h1>
+
+            <!-- Top Ethnicity Callouts -->
+            <div id="top-labels" class="label-row"></div>
+
+            <!-- 5x20 Grid of 100 People -->
+            <div id="people"></div>
+
+            <!-- Bottom Ethnicity Callouts -->
+            <div id="bottom-labels" class="label-row bottom"></div>
+        </div>
+
+        <!-- Floating Hover Tooltip -->
+        <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+        <!-- Selected Person Inspector -->
+        <div id="person-details">
+            <strong>Village Inspector</strong>
+            <p>Hover any person to preview, or click to lock their details here.</p>
+        </div>
+
+        <!-- Interactive Filter Controls & Legend -->
+        <div class="controls-header">
+            <div>
+                <h2>Explore &amp; Filter</h2>
+                <p class="instruction">Click an ethnicity or gender filter to highlight matching people in the village.</p>
+            </div>
+            <div class="filter-toolbar">
+                <div id="gender-filters" class="gender-group" role="group" aria-label="Filter by gender">
+                    <button type="button" class="gender-btn active" data-gender="All">All (100)</button>
+                    <button type="button" class="gender-btn" data-gender="Female">Female (51)</button>
+                    <button type="button" class="gender-btn" data-gender="Male">Male (49)</button>
+                </div>
+                <button type="button" id="reset-filters" class="reset-btn">Reset Filters</button>
+            </div>
+        </div>
+
+        <div id="legend"></div>
+
+        <p class="note">
+            Note: Because New Zealanders can identify with more than one ethnicity, totals add up to more than 100. Each icon uses a single solid colour representing its primary assigned ethnicity.
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

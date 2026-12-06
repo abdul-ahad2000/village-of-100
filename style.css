@@ -1,0 +1,295 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 16px;
+    background: #f4efe9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #2c2623;
+}
+
+.container {
+    max-width: 1140px;
+    margin: auto;
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 6px;
+    border: 1px solid #e5ddd3;
+}
+
+#status {
+    text-align: center;
+    color: #7c736b;
+    font-size: 12.5px;
+    margin: 0 0 12px;
+}
+
+/* ==========================================
+   EDITORIAL INFOGRAPHIC CANVAS
+   ========================================== */
+.village-card {
+    background: #735c50;
+    padding: 30px 36px 34px;
+    border-radius: 3px;
+    color: #ffffff;
+    overflow-x: auto;
+}
+
+.village-title {
+    margin: 0 0 24px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #f8f4f0;
+    letter-spacing: 0.2px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 700;
+    min-width: 780px;
+}
+
+.label-row.bottom {
+    margin-top: 16px;
+    margin-bottom: 0;
+    justify-content: flex-end;
+    gap: 32px;
+    font-size: 16px;
+}
+
+.group-label {
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 1px 3px;
+    border-bottom: 1.5px solid transparent;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.group-label:hover {
+    border-bottom-color: currentColor;
+}
+
+.group-label.is-active {
+    border-bottom-color: currentColor;
+}
+
+.group-label.is-dimmed {
+    opacity: 0.32;
+}
+
+/* 5 Rows x 20 Columns Grid */
+#people {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(28px, 1fr));
+    gap: 15px 6px;
+    min-width: 780px;
+}
+
+.person {
+    width: 100%;
+    max-width: 34px;
+    justify-self: center;
+    cursor: pointer;
+    transition: opacity 0.16s ease, filter 0.16s ease;
+}
+
+.person:focus {
+    outline: none;
+}
+
+.person:hover,
+.person:focus-visible {
+    filter: brightness(1.12);
+}
+
+.person.is-dimmed {
+    opacity: 0.16;
+}
+
+.person.is-selected {
+    filter: brightness(1.18) drop-shadow(0 0 4px rgba(255, 255, 255, 0.55));
+}
+
+/* ==========================================
+   FLOATING TOOLTIP
+   ========================================== */
+.tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    background: #221d1a;
+    color: #faf7f4;
+    padding: 8px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 12.5px;
+    line-height: 1.45;
+    transition: opacity 0.1s ease;
+    max-width: 290px;
+}
+
+.tooltip.is-visible {
+    opacity: 1;
+}
+
+.tooltip-title {
+    font-weight: 600;
+    display: block;
+    color: #ffffff;
+}
+
+.tooltip-sub {
+    color: #ddd4cb;
+}
+
+/* ==========================================
+   INSPECTOR, CONTROLS & LEGEND
+   ========================================== */
+#person-details {
+    margin-top: 18px;
+    padding: 13px 16px;
+    background: #f8f5f1;
+    border-left: 3px solid #735c50;
+    border-radius: 2px;
+    font-size: 14px;
+    color: #38302b;
+}
+
+#person-details p {
+    margin: 4px 0 0;
+    color: #5d534c;
+}
+
+.controls-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 26px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin: 0 0 4px;
+    font-family: Georgia, serif;
+    color: #58463c;
+    font-size: 19px;
+}
+
+.instruction {
+    color: #686059;
+    font-size: 13.5px;
+    margin: 0;
+}
+
+.filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.gender-group {
+    display: inline-flex;
+    border: 1px solid #d6cdc2;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #faf8f5;
+}
+
+.gender-btn {
+    border: none;
+    border-right: 1px solid #d6cdc2;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #493f39;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.gender-btn:last-child {
+    border-right: none;
+}
+
+.gender-btn:hover {
+    background: #ece5dc;
+}
+
+.gender-btn.active {
+    background: #5e4b41;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.reset-btn {
+    border: 1px solid #c9beb2;
+    background: #ffffff;
+    color: #493f39;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.reset-btn:hover {
+    background: #f6f2ed;
+    border-color: #8f7f73;
+}
+
+#legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    background: #f8f5f1;
+    border: 1px solid #e0d8ce;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #2c2623;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.legend-item:hover {
+    border-color: #938377;
+    background: #f0eae3;
+}
+
+.legend-item.active {
+    border-color: #5e4b41;
+    background: #e7ddd3;
+    font-weight: 600;
+}
+
+.legend-colour {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.note {
+    margin-top: 20px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
